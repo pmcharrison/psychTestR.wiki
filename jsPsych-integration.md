@@ -25,6 +25,7 @@ jspsych <- function(timeline, plugins, jspsych, jspsych_init, jquery) {
     get_answer = function(input, ...) input$jspsych_results,
     validate = function(answer, ...) nchar(answer > 0L),
     save_answer = TRUE
+  )
 }
 ```
 
