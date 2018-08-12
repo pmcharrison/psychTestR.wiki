@@ -73,6 +73,33 @@ if (!require(devtools)) install.packages("devtools")
 devtools::install_github("pmcharrison/psychTestR")
 ```
 
+## Debugging
+
+### Sanitised error messages
+
+Shiny defaults to sanitised error messages, which is often not desirable.
+We recommend disabling error sanitisation as follows:
+
+- SSH to the server.
+- Open Shiny's configuration file: `sudo nano /etc/shiny-server/shiny-server.conf`.
+- Add the line `sanitize_errors off;` in the obvious place.
+- Save and quit `nano`.
+- Restart Shiny Server: `sudo restart shiny-server`.
+
+### Debugging tips
+
+- Develop your test locally before pushing it to the server.
+- When developing locally, run `options(shiny.error = browser)` so you can
+inspect the stack when an error occurs.
+- When running a test on the server, error messages often go to the Javascript console.
+On Chrome, you can access this console by clicking View -> Developer -> Javascript console.
+- Errors that happen remotely but not locally typically come from psychTestR
+lacking write permissions to your app's folder (see below instructions),
+or from the necessary R packages not being installed on the server.
+You can install R packages on the server by SSHing in, opening R (`sudo R`),
+and then running the same commands as you would on your local machine
+(e.g. `install.packages("car")`).
+
 ## Hosting an experiment
 
 Your experiment's source code should already be in the form of a directory
