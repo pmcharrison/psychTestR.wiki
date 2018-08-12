@@ -1,0 +1,74 @@
+psychTestR experiments can be hosted online using the open-source 'Shiny Server' software.
+This software can be installed on a Linux server. 
+The following instructions detail how you can provision your own server 
+if you don't already have one.
+
+## Shiny Server
+
+[Shiny Server](https://www.rstudio.com/products/shiny/shiny-server/)
+hosts [Shiny](https://www.rstudio.com/products/shiny/)
+apps so that they can be accessed over the Internet.
+psychTestR delivers experiments as Shiny apps,
+and therefore needs Shiny Server for deploying experiments online.
+
+Shiny Server has a [free open source version](https://www.rstudio.com/products/shiny/download-server/)
+and a [paid professional version](https://www.rstudio.com/products/shiny-server-pro/).
+While the professional version comes with useful features, in particular sophisticated load management,
+it seems to be prohibitively expensive for research purposes.
+We've used the open source version in our own work, and have had no problems.
+
+## Provisioning a server with Shiny Server
+
+Shiny Server requires a Linux server.
+There are various ways of obtaining your own server.
+Cloud-based providers, such as [Amazon Web Services](https://aws.amazon.com/) (AWS), 
+provide a useful way of getting your own virtual server 
+instead of having to buy and maintain physical hardware.
+The instructions below correspond to AWS because this is where our experience lies,
+but there are many competing cloud providers that could equivalently be used.
+
+The overview of this stage is as follows:
+
+- Spin up an [Elastic Compute Cloud](https://aws.amazon.com/ec2) server
+(typically `t2.micro` should be sufficient for installation and development purposes,
+the server can be temporarily upgraded to larger sizes (e.g. `t2.medium`) 
+during data collection).
+- Install R and Shiny Server.
+
+Instructions covering both of these steps can be found here: 
+https://aws.amazon.com/blogs/big-data/running-r-on-aws/.
+This link provides some additional functionality that you may not need,
+such as setting up a web-hosted instance of RStudio,
+and integrating the server with S3.
+However, it also provides a CloudFormation template that automates the setup of this configuration,
+so it still might save you time.
+
+The following instructions may also be useful:
+
+- https://gist.github.com/sestelo/abdf9693cc3172078a519447fe51f899
+- https://www.edgarsdatalab.com/2016/08/25/setup-a-shiny-server-in-aws/
+- https://www.rstudio.com/products/shiny/download-server/
+
+By default, Shiny Server runs on port 3838. 
+We've found this problematic when testing participants in schools,
+because some firewalls block this port.
+We therefore recommend running Shiny Server on port 80.
+You can achieve this as follows:
+
+- SSH to the server.
+- Open the Shiny Server configuration file: `sudo nano /etc/shiny-server/shiny-server.conf`.
+- Replace the line that says `listen 3838;` with `listen 80;`.
+- Restart Shiny Server: `sudo restart shiny-server`.
+
+## Install psychTestR
+
+You can install psychTestR on your server as follows:
+
+- SSH to the server.
+- Enter the following command into the terminal, to start R: `sudo R`
+- Run the following command at the R terminal:
+
+```
+if (!require(devtools)) install.packages("devtools")
+devtools::install_github("pmcharrison/psychTestR")
+```
