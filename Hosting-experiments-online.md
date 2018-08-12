@@ -90,6 +90,13 @@ or [Gitlab](https://gitlab.com/).
 - Navigate to the target directory: `cd /srv/shiny-server`
 - Download your source code from Git to this directory: `sudo git clone https://user@bitbucket.org/user/repo.git` (see your Git host for exact details)
 - This should create a new directory containing your application. The name will correspond to the name of your Github repository. You can rename it using `mv old_name new_name`.
-- psychTestR needs to have permission to write temporary files into your apps's directory; this is where the results will be stored, for example. You therefore need to run `sudo chown -R shiny app_folder_name` 
+- psychTestR needs to have permission to write temporary files into your app's directory; this is where the results will be stored, for example. You therefore need to run `sudo chown -R shiny app_folder_name` 
 to give the Shiny process write permission.
 - Your app should be now available at `http://www.your-server.org:3838/app_name`, or if you changed the port to 80, `http://www.your-server.org/app_name`.
+
+## Local files
+
+psychTestR stores local files in the `output/` subdirectory of your app's directory.
+These include session files and saved data.
+Do not delete these files unless you are happy with losing data.
+We recommend using the app's admin panel to delete these files if necessary.
