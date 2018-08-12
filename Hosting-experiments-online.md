@@ -72,3 +72,20 @@ You can install psychTestR on your server as follows:
 if (!require(devtools)) install.packages("devtools")
 devtools::install_github("pmcharrison/psychTestR")
 ```
+
+## Hosting an experiment
+
+Your experiment's source code should already be in the form of a directory
+containing the file `app.R`, which should contain the logic for defining your experiment.
+You should upload this directory to the directory `/srv/shiny-server/`.
+Our recommended approach is currently as follows: 
+
+- Store your experiment's source code in a 
+[Git](https://git-scm.com/) repository,
+hosted online by a service like 
+[Github](https://github.com/), 
+[Bitbucket](https://bitbucket.org/), 
+or [Gitlab](https://gitlab.com/).
+- SSH to the server.
+- Navigate to the target directory: `cd /srv/shiny-server`
+- Download your source code from Git: `sudo git clone https://user@bitbucket.org/user/repo.git` (see your Git host for exact details)
