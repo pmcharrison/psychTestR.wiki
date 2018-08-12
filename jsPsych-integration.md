@@ -7,6 +7,9 @@ partly because of recent changes to jsPsych's API.
 However, we give an example below of how this integration can be achieved.
 We intend to incorporate this functionality more explicitly into future releases of psychTestR.
 
+If you have trouble getting the following to work, please contact Peter Harrison at pmc.harrison@gmail.com -
+we'd appreciate a chance to update this documentation. 
+
 ```r
 #' @param timeline Character string providing the jsPsych timeline (https://www.jspsych.org/overview/timeline/)
 #' @param plugins Character vector of paths to scripts containing jsPsych plugins to be loaded (https://www.jspsych.org/plugins/overview/)
