@@ -1,3 +1,1 @@
-Welcome to the psychTestR wiki!
-
-Please navigate using the pages list at the right of the screen.
+The Wiki has moved to [psychTestR's documentation website](https://pmcharrison.github.io/psychTestR/).
